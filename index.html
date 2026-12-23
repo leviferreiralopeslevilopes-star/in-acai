@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#310047">
+  <title>In Açaí | Monte seu açaí</title>
+  <style>
+    :root{--purple:#310047;--deep:#21002f;--violet:#7600a8;--gold:#ffca25;--cream:#fff9ed;--ink:#25142c;--muted:#796d7d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffaf4;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:#310047f5;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 8px 30px #21002f26}
+    .nav{max-width:1160px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem}.brand-mark{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#8500b2,#43005d);border:2px solid var(--gold);font-size:1.5rem}.brand span{color:var(--gold)}
+    nav{display:flex;gap:24px}nav a{color:#fff;text-decoration:none;font-size:.92rem;font-weight:650}nav a:hover{color:var(--gold)}
+    .pill{background:var(--gold);color:#310047;padding:12px 18px;border-radius:99px;text-decoration:none;font-weight:900;font-size:.9rem}
+    .hero{background:radial-gradient(circle at 78% 40%,#7600a8 0,#4b0065 25%,#310047 60%,#21002f 100%);color:#fff;overflow:hidden}
+    .hero-inner{max-width:1160px;margin:auto;min-height:510px;padding:74px 24px 66px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+    .eyebrow{display:inline-block;border:1px solid #ffca2570;color:var(--gold);border-radius:99px;padding:8px 13px;font-size:.78rem;font-weight:850;letter-spacing:1.4px;text-transform:uppercase}
+    h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:.98;letter-spacing:-3px;margin:22px 0 18px}h1 em{font-style:normal;color:var(--gold)}.hero p{color:#eee1f2;line-height:1.7;font-size:1.08rem;max-width:510px}
+    .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:14px;padding:15px 21px;font-weight:900;font-size:.98rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-gold{background:var(--gold);color:#310047}.btn-outline{border:1px solid #ffffff70;color:#fff;background:#ffffff0c}
+    .hero-art{display:flex;justify-content:center;align-items:center;min-height:330px;position:relative}.logo-orbit{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#8500b2,#43005d 68%);border:2px solid var(--gold);box-shadow:0 0 0 14px #ffffff0d,0 28px 80px #12001d80;display:grid;place-items:center;transform:rotate(-7deg)}
+    .big-acai{font-size:8rem;filter:drop-shadow(0 12px 18px #16001f70);transform:rotate(7deg)}.floating{position:absolute;background:#fff;color:var(--purple);padding:12px 17px;border-radius:16px;font-weight:900;box-shadow:0 14px 30px #15001d50}.floating.one{top:25px;right:2px}.floating.two{bottom:25px;left:0}
+    .section{max-width:1160px;margin:auto;padding:74px 24px}.section-head{text-align:center;max-width:650px;margin:0 auto 34px}.kicker{color:#8a28a4;text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:900}.section h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-1.5px;margin:10px 0}.section-head p{color:var(--muted);line-height:1.6}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:#fff;border:1px solid #f0e6f1;border-radius:22px;padding:25px;box-shadow:0 12px 35px #3100470a}.step .num{width:42px;height:42px;background:#f5e5fa;color:#740099;border-radius:14px;display:grid;place-items:center;font-weight:950}.step h3{margin:17px 0 7px}.step p{color:var(--muted);line-height:1.55;margin:0}
+    .builder-wrap{background:linear-gradient(180deg,#f7eff9,#fffaf4);padding:5px 0 75px}.builder{max-width:1160px;margin:auto;padding:0 24px}.builder-grid{display:grid;grid-template-columns:1fr 350px;gap:22px;align-items:start}.panel{background:#fff;border:1px solid #eee2f0;border-radius:22px;padding:24px;box-shadow:0 14px 40px #3100470b;margin-bottom:16px}.panel h3{margin:0 0 7px;font-size:1.18rem}.hint{color:var(--muted);font-size:.9rem;margin:0 0 18px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option{border:1.5px solid #eee4ef;border-radius:15px;padding:14px 10px;background:#fff;text-align:left;cursor:pointer;transition:.2s;color:var(--ink)}.option.selected{border-color:#740099;background:#fbf1ff;box-shadow:0 0 0 2px #74009912}.option strong{display:block}.option small{color:var(--muted);display:block;margin-top:4px}.price{color:#740099;font-weight:900;margin-top:8px;display:block}
+    .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.check{display:flex;align-items:center;gap:9px;border:1px solid #eee5ef;border-radius:12px;padding:11px;cursor:pointer;font-size:.92rem}.check input{accent-color:#740099;width:17px;height:17px}.check span{flex:1}.check small{color:#7c6b81}
+    .summary{position:sticky;top:90px;background:var(--purple);color:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 45px #31004730}.summary h3{margin:0 0 5px;font-size:1.35rem}.summary .sub{color:#d9c4e0;font-size:.88rem;margin:0 0 20px}.sumline{display:flex;justify-content:space-between;gap:12px;margin:12px 0;color:#f2e8f5;font-size:.92rem}.sumline.total{border-top:1px solid #ffffff35;padding-top:17px;margin-top:18px;font-size:1.2rem;font-weight:950;color:var(--gold)}.summary .btn{width:100%;margin-top:15px}.summary-note{font-size:.75rem;color:#d8c5df;line-height:1.5;margin-top:12px}
+    .flavors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.flavor{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px #3100470b;border:1px solid #f0e7ef}.flavor-art{height:150px;display:grid;place-items:center;font-size:4.7rem;background:radial-gradient(circle,#f4d9ff,#ead2f0 60%,#f8eff9)}.flavor:nth-child(2) .flavor-art{background:radial-gradient(circle,#ffe8b8,#f9d9a0 65%,#fff5e7)}.flavor:nth-child(3) .flavor-art{background:radial-gradient(circle,#f9d6e9,#efc1d8 65%,#fff1f7)}.flavor-body{padding:17px}.flavor h3{margin:0 0 5px}.flavor p{color:var(--muted);font-size:.88rem;line-height:1.5;margin:0}
+    footer{background:#21002f;color:#fff;padding:35px 24px;text-align:center}footer p{color:#cdbbd3;font-size:.88rem;margin:8px 0}
+    @media(max-width:800px){nav{display:none}.hero-inner{grid-template-columns:1fr;text-align:center;padding-top:55px}.hero p{margin:auto}.ctas{justify-content:center}.hero-art{min-height:290px}.logo-orbit{width:260px}.floating.one{right:5%}.floating.two{left:5%}.builder-grid{grid-template-columns:1fr}.summary{position:static}.steps,.flavors{grid-template-columns:1fr}.options{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:430px){.section{padding:55px 17px}.builder{padding:0 17px}.panel{padding:18px}.brand{font-size:1.05rem}.brand-mark{width:44px;height:44px}h1{letter-spacing:-2px}.check-grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand"><div class="brand-mark">🍇</div>In <span>Açaí</span></div>
+      <nav><a href="#como-funciona">Como funciona</a><a href="#monte">Monte seu açaí</a><a href="#sabores">Inspirações</a></nav>
+      <a class="pill" href="#monte">Monte o seu ✨</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Seu momento mais gostoso</span>
+          <h1>Do seu jeito.<br><em>Do seu açaí.</em></h1>
+          <p>Escolha o tamanho, combine seus acompanhamentos favoritos e crie uma mistura só sua. Açaí do jeitinho que você ama!</p>
+          <div class="ctas"><a class="btn btn-gold" href="#monte">🍇 Montar meu açaí</a><a class="btn btn-outline" href="#como-funciona">Conhecer</a></div>
+        </div>
+        <div class="hero-art"><div class="logo-orbit"><div class="big-acai">🍇</div></div><div class="floating one">💜 Feito do seu jeito</div><div class="floating two">🍓 Muito mais sabor!</div></div>
+      </div>
+    </section>
+    <section class="section" id="como-funciona">
+      <div class="section-head"><span class="kicker">Simples assim</span><h2>Você escolhe. A gente prepara.</h2><p>Monte sua combinação em poucos passos e deixe o momento ainda mais gostoso.</p></div>
+      <div class="steps">
+        <article class="step"><div class="num">01</div><h3>Escolha o tamanho</h3><p>Selecione a quantidade ideal para matar sua vontade de açaí.</p></article>
+        <article class="step"><div class="num">02</div><h3>Adicione seus favoritos</h3><p>Combine frutas, cremes, crocantes e extras como preferir.</p></article>
+        <article class="step"><div class="num">03</div><h3>Envie seu pedido</h3><p>Confira sua montagem e envie tudo pelo WhatsApp da loja.</p></article>
+      </div>
+    </section>
+    <div class="builder-wrap" id="monte">
+      <div class="section-head" style="padding:60px 20px 0"><span class="kicker">Sua combinação perfeita</span><h2>Monte seu açaí 💜</h2><p>Escolha as opções abaixo. O resumo é atualizado automaticamente.</p></div>
+      <div class="builder"><div class="builder-grid">
+        <div>
+          <div class="panel"><h3>1. Qual tamanho você quer?</h3><p class="hint">Escolha o tamanho do seu copo.</p>
+            <div class="options" id="sizes">
+              <button class="option selected" data-size="250 ml" data-price="10"><strong>250 ml</strong><small>Pequeno e delicioso</small><span class="price">R$ 10,00</span></button>
+              <button class="option" data-size="330 ml" data-price="15"><strong>330 ml</strong><small>Na medida certa</small><span class="price">R$ 15,00</span></button>
+              <button class="option" data-size="500 ml" data-price="20"><strong>500 ml</strong><small>Para matar a vontade</small><span class="price">R$ 20,00</span></button>
+            </div>
+          </div>
+          <div class="panel"><h3>2. Escolha seus acompanhamentos</h3><p class="hint">Marque quantos quiser.</p><div class="check-grid" id="toppings">
+            <label class="check"><input type="checkbox" data-name="Granola"><span>Granola</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Leite em pó"><span>Leite em pó</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Castanha triturada"><span>Castanha triturada</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Sucrilhos"><span>Sucrilhos</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Amendoim triturado"><span>Amendoim triturado</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Ovomaltine"><span>Ovomaltine</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="MMS"><span>MMS</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Cereja"><span>Cereja</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Creme de avelã"><span>Creme de avelã</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Flocos de tapioca"><span>Flocos de tapioca</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Jujuba"><span>Jujuba</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Cookies granulado"><span>Cookies granulado</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Gotas de chocolate"><span>Gotas de chocolate</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Chocoboll"><span>Chocoboll</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Choco power"><span>Choco power</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Cobertura de chocolate"><span>Cobertura de chocolate</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Cobertura de morango"><span>Cobertura de morango</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Creme de ninho"><span>Creme de ninho</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Creme de Oreo"><span>Creme de Oreo</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Creme de morango"><span>Creme de morango</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Creme de ovomaltine"><span>Creme de ovomaltine</span><small>Consultar</small></label>
+          </div></div>
+          <div class="panel"><h3>3. Escolha as frutas</h3><p class="hint">Selecione as frutas que combinam com você.</p><div class="check-grid" id="fruits">
+            <label class="check"><input type="checkbox" data-name="Banana"><span>🍌 Banana</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Morango"><span>🍓 Morango</span><small>Consultar</small></label>
+            <label class="check"><input type="checkbox" data-name="Uva"><span>🍇 Uva</span><small>Consultar</small></label>
+          </div></div>
+          <div class="panel"><h3>4. Alguma observação?</h3><p class="hint">Conte como prefere seu pedido (opcional).</p><textarea id="notes" rows="3" placeholder="Ex.: pouco leite condensado, sem granola..." style="width:100%;border:1px solid #e9ddea;border-radius:12px;padding:13px;font:inherit;resize:vertical"></textarea></div>
+        </div>
+        <aside class="summary"><h3>Seu açaí 💜</h3><p class="sub">Confira sua combinação</p><div class="sumline"><span>Tamanho</span><strong id="sumSize">250 ml</strong></div><div class="sumline"><span>Adicionais</span><strong id="sumCount">0 itens</strong></div><div class="sumline"><span>Complementos</span><strong id="sumExtras">R$ 0,00</strong></div><div class="sumline total"><span>Total estimado</span><strong id="sumTotal">R$ 10,00</strong></div><button class="btn btn-gold" id="order">Pedir pelo WhatsApp →</button><p class="summary-note">O pedido será enviado para a loja confirmar disponibilidade, preço final, entrega e pagamento.</p></aside>
+      </div></div>
+    </div>
+    <section class="section" id="sabores">
+      <div class="section-head"><span class="kicker">Inspire-se</span><h2>Combinações que dão água na boca</h2><p>Algumas ideias para começar. Mas a escolha final é sempre sua!</p></div>
+      <div class="flavors">
+        <article class="flavor"><div class="flavor-art">🍌🍓</div><div class="flavor-body"><h3>Clássico apaixonante</h3><p>Açaí com banana, morango e leite em pó. Uma combinação que nunca decepciona.</p></div></article>
+        <article class="flavor"><div class="flavor-art">🥜🍫</div><div class="flavor-body"><h3>Choco crocante</h3><p>Açaí com creme de avelã, paçoca e granola para quem ama textura e sabor.</p></div></article>
+        <article class="flavor"><div class="flavor-art">🍇🥝</div><div class="flavor-body"><h3>Frutas &amp; frescor</h3><p>Açaí com uva, kiwi e morango para uma mistura colorida e refrescante.</p></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="brand-mark" style="margin:auto">🍇</div><h2 style="margin:8px 0;color:#ffca25">In Açaí</h2><p>Seu açaí, suas escolhas, seu momento. 💜</p><p>Peça agora pelo WhatsApp: <a href="https://wa.me/5588981922291" target="_blank" style="color:#ffca25;font-weight:800">+55 88 98192-2291</a></p></footer>
+  <script>
+    const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    let size='250 ml',base=10;
+    const sizeButtons=[...document.querySelectorAll('#sizes .option')];
+    sizeButtons.forEach(b=>b.addEventListener('click',()=>{sizeButtons.forEach(x=>x.classList.remove('selected'));b.classList.add('selected');size=b.dataset.size;base=Number(b.dataset.price);update()}));
+    function selected(){return [...document.querySelectorAll('.check input:checked')]}
+    function update(){const items=selected(),extras=items.length*0;document.getElementById('sumSize').textContent=size;document.getElementById('sumCount').textContent=items.length+' itens';document.getElementById('sumExtras').textContent=money(extras);document.getElementById('sumTotal').textContent=money(base+extras)}
+    document.querySelectorAll('.check input').forEach(x=>x.addEventListener('change',update));
+    document.getElementById('order').addEventListener('click',()=>{
+      const toppings=[...document.querySelectorAll('#toppings input:checked')].map(x=>x.dataset.name);
+      const fruits=[...document.querySelectorAll('#fruits input:checked')].map(x=>x.dataset.name);
+      const notes=document.getElementById('notes').value.trim();
+      const msg=`Olá! Quero fazer um pedido na In Açaí 💜\n\n*Tamanho:* ${size}\n*Acompanhamentos:* ${toppings.join(', ')||'Nenhum'}\n*Frutas:* ${fruits.join(', ')||'Nenhuma'}\n*Observações:* ${notes||'Nenhuma'}\n*Total estimado:* ${money(base)}\n\nPode confirmar a disponibilidade e o valor final?`;
+      window.open('https://wa.me/5588981922291?text='+encodeURIComponent(msg),'_blank');
+    });
+    update();
+  </script>
+</body>
+</html>
